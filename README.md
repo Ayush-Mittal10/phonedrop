@@ -1,5 +1,10 @@
 # phonedrop
 
+[![PyPI](https://img.shields.io/pypi/v/phonedrop?logo=pypi&logoColor=white)](https://pypi.org/project/phonedrop/)
+[![Downloads](https://static.pepy.tech/badge/phonedrop)](https://pepy.tech/project/phonedrop)
+[![Python](https://img.shields.io/pypi/pyversions/phonedrop)](https://pypi.org/project/phonedrop/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 AirDrop-style file and clipboard sharing between a Mac and any phone on the same Wi-Fi.
 One command, one QR code. Nothing to install on the phone, nothing goes through the cloud.
 
@@ -22,7 +27,8 @@ Works with Android and iPhone. macOS only on the computer side.
 ## Install
 
 ```
-uv tool install phonedrop      # or: pipx install phonedrop
+brew install Ayush-Mittal10/tap/phonedrop   # Homebrew
+uv tool install phonedrop                  # or: pipx install phonedrop
 ```
 
 Zero dependencies beyond Python 3.9+ and the `openssl` that ships with macOS. The QR code is rendered by a small encoder built into the script.
