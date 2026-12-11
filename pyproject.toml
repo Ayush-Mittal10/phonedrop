@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "phonedrop"
-version = "1.0.0"
+version = "1.0.1"
 description = "AirDrop-style file and clipboard sharing between a Mac and any phone over Wi-Fi. One command, one QR code, no app, no cloud."
 readme = "README.md"
 license = "MIT"
