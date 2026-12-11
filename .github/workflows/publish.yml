@@ -25,3 +25,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "phonedrop ${GITHUB_REF_NAME#v}" --generate-notes
+
+  homebrew:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the sdist URL and checksum from PyPI
+        id: pypi
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do   # PyPI's JSON API lags the upload by a few seconds
+            if curl -fsS "https://pypi.org/pypi/phonedrop/$v/json" -o release.json; then break; fi
+            sleep 10
+          done
+          python3 - "$v" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          v = sys.argv[1]
+          sdist = next(u for u in json.load(open("release.json"))["urls"] if u["filename"] == f"phonedrop-{v}.tar.gz")
+          print(f"url={sdist['url']}")
+          print(f"sha256={sdist['digests']['sha256']}")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: Ayush-Mittal10/homebrew-tap
+          token: ${{ secrets.TAP_GITHUB_TOKEN }}
+      - name: Bump the formula
+        env:
+          URL: ${{ steps.pypi.outputs.url }}
+          SHA: ${{ steps.pypi.outputs.sha256 }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          p = "Formula/phonedrop.rb"
+          s = open(p).read()
+          s = re.sub(r'^  url ".*"$', f'  url "{os.environ["URL"]}"', s, flags=re.M)
+          s = re.sub(r'^  sha256 ".*"$', f'  sha256 "{os.environ["SHA"]}"', s, flags=re.M)
+          open(p, "w").write(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "phonedrop ${GITHUB_REF_NAME#v}"
+          git push
