@@ -24,8 +24,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/ayushmittal/phonedrop"
-Issues = "https://github.com/ayushmittal/phonedrop/issues"
+Homepage = "https://github.com/Ayush-Mittal10/phonedrop"
+Issues = "https://github.com/Ayush-Mittal10/phonedrop/issues"
 
 [project.scripts]
 phonedrop = "phonedrop:main"
