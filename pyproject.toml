@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phonedrop"
+version = "1.0.0"
+description = "AirDrop-style file and clipboard sharing between a Mac and any phone over Wi-Fi. One command, one QR code, no app, no cloud."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Ayush Mittal" }]
+keywords = ["airdrop", "file-transfer", "qr", "wifi", "clipboard", "macos", "android", "iphone"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: File Sharing",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ayushmittal/phonedrop"
+Issues = "https://github.com/ayushmittal/phonedrop/issues"
+
+[project.scripts]
+phonedrop = "phonedrop:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["phonedrop.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["phonedrop.py", "README.md", "LICENSE", "pyproject.toml"]
