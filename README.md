@@ -8,13 +8,7 @@
 AirDrop-style file and clipboard sharing between a Mac and any phone on the same Wi-Fi.
 One command, one QR code. Nothing to install on the phone, nothing goes through the cloud.
 
-```
-$ phonedrop
-  █▀▀▀▀▀█ ▄▀▄▀ █▀▀▀▀▀█
-  █ ███ █ ▀ ▄█ █ ███ █      Scan the QR (or open https://192.168.1.23:8765/x7Gq…/) on your phone — same Wi-Fi.
-  █ ▀▀▀ █ ▄▀▄  █ ▀▀▀ █      Folder: /Users/you/PhoneDrop   (Ctrl+C to stop)
-  ▀▀▀▀▀▀▀ ▀ ▀ ▀▀▀▀▀▀▀
-```
+<img src="docs/screenshot.png" alt="phonedrop: terminal showing the QR code next to the phone page" width="100%">
 
 Scan it and the phone opens a page where you can:
 
